@@ -1,0 +1,67 @@
+\documentclass[12pt]{article}
+
+\addtolength{\hoffset}{-2.25cm}
+\addtolength{\textwidth}{4.5cm}
+\addtolength{\voffset}{-2.5cm}
+\addtolength{\textheight}{5cm}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0in}
+
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{lipsum}
+\usepackage{wrapfig}
+
+\pagestyle{empty}
+\begin{document}
+\thispagestyle{empty}
+
+{\scshape\large Rotation}\hfill{\scshape switchcodeur}
+\medskip\hrule\bigskip
+
+\begin{wrapfigure}{l}{0.45\textwidth}
+	\centering
+	\begin{tikzpicture}[scale=2.7]
+		\useasboundingbox (-1.2,-1.2) rectangle (1.2,1.2);
+		\draw[->] (-1.15cm,0cm) -- (1.15cm,0cm) node[right,fill=white] {$cos$};
+		\draw[->] (0cm,-1.15cm) -- (0cm,1.15cm) node[above,fill=white] {$sin$};
+		\draw[thick] (0cm,0cm) circle(1cm);
+		\foreach \x in {0,30,45,60,90} {
+			\draw[gray] (0cm,0cm) -- (\x:1cm);
+			\filldraw[black] (\x:1cm) circle(0.4pt);
+		}
+		\foreach \adeg/\radtext in {30/\frac{\pi}{6}, 45/\frac{\pi}{4}, 60/\frac{\pi}{3}} {
+			\draw (\adeg:0.6cm) node[fill=white, rotate around={\adeg:(0,0)}] {$\adeg^\circ$};
+			\draw (\adeg:0.85cm) node[fill=white, rotate around={\adeg:(0,0)}] {$\radtext$};
+		}
+	\end{tikzpicture}
+	\captionof{figure}{Cercle trigonometrique}
+\end{wrapfigure}
+
+Soit $A$ un point du plan $(O;x;y)$ et $\theta$ un angle en radians.
+L'image $A'$ du point $A$ par la rotation d'angle $\theta$ est definie par :
+\begin{align}
+	A'_x&=A_x\cos{\theta}-A_y\sin{\theta}\\
+	A'_y&=A_x\sin{\theta}+A_y\cos{\theta}
+\end{align}
+
+\bigskip
+
+Maintenant disons qu'on veut rajouter l'axe $z$ pour effectuer une rotation
+sur trois-dimensions.
+Pour cela, il suffit de remplacer $x$ par l'axe initial et $y$ par l'axe de
+destination.
+
+\medskip
+
+Soit $B'$ l'image de la rotation de $B$ un point du plan $(O;x;y;z)$
+Si on veut tourner sur l'axe $y$ il suffit de remplacer $y$ par
+$z$ dans les formules precedentes.
+\begin{align}
+	B'_x&=B_x\cos{\theta}-B_z\sin{\theta}\\
+	B'_y&=B_y\\
+	B'_z&=B_z\sin{\theta}+B_z\cos{\theta}
+\end{align}
+
+\end{document}
